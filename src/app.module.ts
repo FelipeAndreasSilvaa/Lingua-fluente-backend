@@ -9,6 +9,8 @@ import { AuthModule } from './auth/auth.module';
 import { SpeechModule } from './speech/speech.module';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler'; 
 import { APP_GUARD } from '@nestjs/core';                            
+import { PronunciationModule } from './pronunciation/pronunciation.module';
+import { PhasesModule } from './phases/phases.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { APP_GUARD } from '@nestjs/core';
     AuthModule,
     ChatModule,
     SpeechModule,
+    PronunciationModule,
+    PhasesModule,
   ],
   controllers: [AppController],
   providers: [

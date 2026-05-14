@@ -35,6 +35,7 @@ export class ChatService implements OnModuleInit {
     private readonly prisma: PrismaService,
   ) {}
 
+
   onModuleInit() {
     const apiKey = this.configService.get<string>('GROQ_KEY');
 
