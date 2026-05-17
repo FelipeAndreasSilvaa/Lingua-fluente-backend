@@ -9,19 +9,12 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { Request } from 'express';
 
 import { PhasesService } from './phases.service';
 import { CreatePhaseDto } from './dto/create-phase.dto';
 import { UpdatePhaseDto } from './dto/update-phase.dto';
 import { AuthGuard } from '../auth/guards/auth.guard';
-
-interface AuthenticatedRequest extends Request {
-  user: {
-    id: string;
-    email: string;
-  };
-}
+import type { AuthenticatedRequest } from '../auth/types/authenticated-request.type';
 
 @UseGuards(AuthGuard)
 @Controller('phases')
@@ -31,17 +24,17 @@ export class PhasesController {
   @Post()
   create(
     @Body() createPhaseDto: CreatePhaseDto,
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
   ) {
-
-    const userId = req.user?.sub || req.user?.id;
-
-    return this.phasesService.create(createPhaseDto, userId);
+    return this.phasesService.create(
+      createPhaseDto,
+      req.user.sub,
+    );
   }
 
   @Get()
   findAll(@Req() req: AuthenticatedRequest) {
-    return this.phasesService.findAll(req.user.id);
+    return this.phasesService.findAll(req.user.sub);
   }
 
   @Get(':id')
@@ -51,7 +44,7 @@ export class PhasesController {
   ) {
     return this.phasesService.findOne(
       id,
-      req.user.id,
+      req.user.sub,
     );
   }
 
@@ -64,7 +57,7 @@ export class PhasesController {
     return this.phasesService.update(
       id,
       updatePhaseDto,
-      req.user.id,
+      req.user.sub,
     );
   }
 
@@ -75,7 +68,7 @@ export class PhasesController {
   ) {
     return this.phasesService.remove(
       id,
-      req.user.id,
+      req.user.sub,
     );
   }
 }
